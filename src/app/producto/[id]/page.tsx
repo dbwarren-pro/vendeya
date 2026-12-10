@@ -1,7 +1,7 @@
 
 "use client";
 
-import { useEffect, useState } from "react";
+import { Suspense, useEffect, useState } from "react";
 import { useParams } from "next/navigation";
 import { supabase } from "@/lib/supabase";
 
@@ -16,7 +16,7 @@ type Product = {
   image_url?: string | null;
 };
 
-export default function ProductDetails() {
+function ProductDetailsContent() {
   const params = useParams();
   const [product, setProduct] = useState<Product | null>(null);
   const [sellerWhatsapp, setSellerWhatsapp] = useState("");
@@ -141,5 +141,12 @@ if (profileError) {
         )}
       </div>
     </main>
+  );
+}
+export default function ProductDetails() {
+  return (
+    <Suspense fallback={<p className="p-6">Cargando producto...</p>}>
+      <ProductDetailsContent />
+    </Suspense>
   );
 }
