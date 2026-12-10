@@ -23,9 +23,15 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
-      lang="en"
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
-    >
+  lang="es"
+  className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
+>
+  <head>
+    <meta
+      name="google-site-verification"
+      content="HQp8oit52LNaT9qJtyP0Gv6Tr7z3vfslOHKgo02WqXs"
+    />
+  </head>
       <body className="min-h-full flex flex-col">{children}</body>
     </html>
   );
