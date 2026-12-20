@@ -5,8 +5,9 @@ import { useEffect, useState } from "react";
 import { supabase } from "@/lib/supabase";
 
 export default function PerfilPage() {
-  const [whatsapp, setWhatsapp] = useState("");
-  const [loading, setLoading] = useState(true);
+ const [nombre, setNombre] = useState("");
+const [whatsapp, setWhatsapp] = useState("");
+const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
   const [message, setMessage] = useState("");
 
@@ -21,16 +22,16 @@ export default function PerfilPage() {
 
       const { data, error } = await supabase
         .from("profiles")
-        .select("whatsapp")
+       .select("whatsapp, nombre")
         .eq("id", authData.user.id)
         .maybeSingle();
 
       if (error) {
         setMessage("Error al cargar el perfil: " + error.message);
       } else if (data) {
-        setWhatsapp(data.whatsapp);
-      }
-
+  setWhatsapp(data.whatsapp ?? "");
+  setNombre(data.nombre ?? "");
+}
       setLoading(false);
     }
 
@@ -60,9 +61,10 @@ export default function PerfilPage() {
     const { error } = await supabase
       .from("profiles")
       .upsert({
-        id: authData.user.id,
-        whatsapp: cleanNumber,
-      });
+  id: authData.user.id,
+  nombre: nombre.trim(),
+  whatsapp: cleanNumber,
+});
 
     setSaving(false);
 
@@ -99,6 +101,19 @@ export default function PerfilPage() {
           <p>Cargando perfil...</p>
         ) : (
           <form onSubmit={saveProfile}>
+            <label className="mb-2 block font-semibold">
+  Tu nombre
+</label>
+
+<input
+  type="text"
+  value={nombre}
+  onChange={(e) => setNombre(e.target.value)}
+  placeholder="Ej. Juan Pérez"
+  maxLength={60}
+  className="mb-4 w-full rounded-lg border p-3"
+  required
+/>
             <label className="mb-2 block font-semibold">
               Número de WhatsApp con código de país
             </label>

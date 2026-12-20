@@ -12,13 +12,39 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
+
 export const metadata: Metadata = {
-  title: "VendeYa - Compra y vende fácilmente",
-  description: "Compra y vende productos en VendeYa. Contacta directamente con los vendedores.",
+  metadataBase: new URL("https://vendeya-liart.vercel.app"),
+  title: "VendeYa | Compra y vende productos en Panamá",
+  description:
+    "VendeYa es tu mercado en línea en Panamá. Compra y vende tecnología, ropa, accesorios, comida y mucho más. Publica gratis y contacta directamente con los vendedores.",
+  applicationName: "VendeYa",
+  keywords: [
+    "VendeYa",
+    "comprar en Panamá",
+    "vender en Panamá",
+    "marketplace Panamá",
+    "productos en venta",
+    "mercado en línea",
+  ],
+  openGraph: {
+    title: "VendeYa | Compra y vende productos en Panamá",
+    description:
+      "Tu mercado, tus oportunidades. Compra y vende productos fácilmente en VendeYa.",
+    url: "https://vendeya-liart.vercel.app",
+    siteName: "VendeYa",
+    locale: "es_PA",
+    type: "website",
+  },
+  robots: {
+    index: true,
+    follow: true,
+  },
   verification: {
     google: "HQp8oit52LNaT9qJtyP0Gv6Tr7z3vfslOHKgo02WqXs",
   },
 };
+
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
